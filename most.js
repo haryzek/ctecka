@@ -18,7 +18,9 @@ function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.cla
 // kotva z čtení napříč (cti.html?c=…#o-hlavni-otazka) má přednost před zapamatovanou pozicí
 var kotvaEl = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
 if (kotvaEl){ var cil = kotvaEl.hidden ? kotvaEl.parentElement : kotvaEl; setTimeout(function(){ cil.scrollIntoView({block: 'start'}); }, 150); }
-else { var p = c('pozice', {})[P]; if (p) setTimeout(function(){ scrollTo(0, p); }, 150); }
+// výrobky na nahlížení (meta "navigace": "rozcestnik") se otevírají vždycky na rozcestníku, pozice se nevrací
+else if (!naRozcestnik()) { var p = c('pozice', {})[P]; if (p) setTimeout(function(){ scrollTo(0, p); }, 150); }
+function naRozcestnik(){ try { return JSON.parse(document.getElementById('textbook-meta').textContent).navigace === 'rozcestnik'; } catch (e) { return false; } }
 var t;
 addEventListener('scroll', function(){
   clearTimeout(t); t = setTimeout(function(){ var q = c('pozice', {}); q[P] = Math.round(scrollY); w('pozice', q); }, 400);
