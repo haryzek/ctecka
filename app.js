@@ -130,6 +130,7 @@ async function synchronizuj(){
       await synchronizujStav();
       await synchronizujPrani();
       await synchronizujSchranku('zadani.json', 'zadani');       // ＋ zadání (zadani.js) ↔ Claude (nastroje/zadani)
+      await synchronizujSchranku('oblibene.json', 'oblibene');   // ★ oblíbené karty (šablona skript.js, stav ano/ne)
       await posliEvernote();
     }
     pis('katalog', katalog);
